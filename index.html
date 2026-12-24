@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10231f">
+<title>Feliz Navidad, mi amor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<style>
+:root{--noche:#10231f;--pino:#1f4a3b;--crema:#f6ead2;--oro:#f0b94d;--rojo:#b8322f;--vino:#6f1d24}
+*{box-sizing:border-box;margin:0}
+body{background:var(--noche);color:var(--crema);font:1.125rem/1.65 Georgia,"Iowan Old Style","Times New Roman",serif;overflow-x:hidden}
+h1,h2{font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",Georgia,cursive;font-weight:400;line-height:1.15;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#musica{position:fixed;top:max(1rem,env(safe-area-inset-top));right:1rem;z-index:6;background:var(--noche);border:1px solid var(--oro);border-radius:2rem;padding:.4rem 1.1rem;font-size:1rem;min-height:44px}
+.portada{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.25rem 2rem;background:radial-gradient(closest-side at 50% 58%,#2d5b48 0,var(--noche) 100%)}
+h1{font-size:clamp(2.7rem,10vw,5.5rem);color:var(--oro)}
+.portada p{max-width:32ch;margin-top:.75rem}
+#arbol{width:min(82vw,380px);max-height:56svh;margin-top:1rem;background:none;border:0;border-radius:1rem;touch-action:manipulation}
+#arbol svg{display:block;width:100%;max-height:56svh;overflow:visible}
+.luz{fill:#41695a;transition:fill .5s,filter .5s}
+.on .luz{fill:var(--c);filter:drop-shadow(0 0 5px var(--c));animation:brilla 2.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+.estrella{fill:#6c6a4b;transition:fill .8s,filter .8s}
+.on .estrella{fill:#ffd772;filter:drop-shadow(0 0 14px #ffd772)}
+@keyframes brilla{to{opacity:.45}}
+#pista{min-height:1.7em;color:var(--oro)}
+.carta{background:var(--crema);color:#3a2420;max-width:38rem;margin:4rem auto;padding:clamp(1.75rem,6vw,3.5rem);width:calc(100% - 2.5rem);border-radius:3px;box-shadow:0 0 0 8px var(--noche),0 0 0 10px var(--rojo)}
+.carta h2{color:var(--rojo);font-size:2.3rem;margin-bottom:1rem}
+.carta p+p{margin-top:1rem}
+.firma{font-style:italic;text-align:right}
+.regalos{max-width:60rem;margin:0 auto;padding:2rem 1.25rem 5rem;text-align:center}
+.regalos h2,.cuenta h2{font-size:clamp(2.1rem,7vw,3.2rem);color:var(--oro)}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-top:2rem}
+.regalo{position:relative;min-height:210px;border:0;border-radius:6px;padding:1.5rem;background:var(--b);display:grid;place-items:center;overflow:hidden}
+.regalo .tapa{position:absolute;inset:0;background:linear-gradient(90deg,transparent 44%,var(--l) 44% 56%,transparent 56%),linear-gradient(transparent 42%,var(--l) 42% 58%,transparent 58%),var(--b);display:grid;place-items:center;font-size:3.6rem;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.regalo[aria-expanded=true] .tapa{transform:translateY(-101%)}
+.regalo .nota{visibility:hidden}
+.regalo[aria-expanded=true] .nota{visibility:visible}
+.cuenta{background:var(--vino);text-align:center;padding:4rem 1.25rem calc(4rem + env(safe-area-inset-bottom))}
+#reloj{font-size:clamp(1.4rem,6vw,2.4rem);margin-top:.75rem;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<button id="musica" aria-pressed="false">♪ Música</button>
+<main>
+<section class="portada">
+  <h1>Feliz Navidad, mi&nbsp;amor</h1>
+  <p id="pista" aria-live="polite">Toca el árbol para encenderlo</p>
+  <button id="arbol" aria-label="Encender las luces del árbol" aria-pressed="false">
+    <svg viewBox="0 0 300 370" aria-hidden="true">
+      <ellipse cx="150" cy="350" rx="125" ry="14" fill="#f6ead2" opacity=".9"/>
+      <rect x="135" y="300" width="30" height="48" fill="#5b3a28"/>
+      <path d="M150 150 L262 310 Q150 338 38 310Z" fill="#23604a"/>
+      <path d="M150 95 L235 232 Q150 256 65 232Z" fill="#2f7459"/>
+      <path d="M150 42 L205 155 Q150 174 95 155Z" fill="#3c8a6a"/>
+      <path class="estrella" d="M150 8l9 20 22 2-17 14 6 22-20-12-20 12 6-22-17-14 22-2z"/>
+      <g id="luces"></g>
+    </svg>
+  </button>
+</section>
+
+<section class="carta">
+  <h2>Para ti</h2>
+  <p>La Navidad tiene luces, villancicos y una mesa llena. Pero lo que la hace especial para mí es tenerte a ti.</p>
+  <p>Gracias por tu cariño, por tu paciencia y por hacer que cualquier lugar se sienta como un hogar. Contigo, hasta los días sencillos tienen algo de fiesta.</p>
+  <p>Que esta noche te traiga paz, risas y todo lo bonito que tú das a los demás.</p>
+  <p class="firma">Te amo, hoy y todas las Navidades que vengan.</p>
+</section>
+
+<section class="regalos">
+  <h2>Tres regalos para abrir</h2>
+  <div class="fila">
+    <button class="regalo" aria-expanded="false" aria-label="Abrir el primer regalo" style="--b:#b8322f;--l:#f0b94d"><span class="nota">Un abrazo largo, de esos sin prisa. Reclámalo cuando quieras.</span><span class="tapa" aria-hidden="true">🎀</span></button>
+    <button class="regalo" aria-expanded="false" aria-label="Abrir el segundo regalo" style="--b:#28604b;--l:#f6ead2"><span class="nota">Una noche solo para nosotros: tú eliges la película y yo preparo el chocolate caliente.</span><span class="tapa" aria-hidden="true">🎀</span></button>
+    <button class="regalo" aria-expanded="false" aria-label="Abrir el tercer regalo" style="--b:#6f1d24;--l:#e8a1a0"><span class="nota">Mi promesa de seguir eligiéndote, todos los días del año.</span><span class="tapa" aria-hidden="true">🎀</span></button>
+  </div>
+</section>
+
+<section class="cuenta">
+  <h2 id="titulo">Falta muy poco</h2>
+  <p id="reloj"></p>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+// Luces del árbol
+const colores=['#ffd772','#ff6b5e','#8fd3ff','#ffb3d1','#fff3c9'];
+const puntos=[[150,85],[130,115],[168,122],[112,148],[150,150],[188,146],[138,185],[172,192],[105,208],[88,230],[132,232],[176,230],[212,226],[150,268],[112,262],[190,264],[72,294],[60,308],[104,304],[146,312],[190,304],[238,304],[222,280]];
+$('#luces').innerHTML=puntos.map(([x,y],i)=>`<circle class="luz" cx="${x}" cy="${y}" r="5.5" style="--c:${colores[i%5]};--d:-${(i*.37%2.4).toFixed(2)}s"/>`).join('');
+$('#arbol').onclick=e=>{
+  const on=e.currentTarget.classList.toggle('on');
+  e.currentTarget.setAttribute('aria-pressed',on);
+  $('#pista').textContent=on?'Así iluminas tú mi vida':'Toca el árbol para encenderlo';
+};
+// Regalos
+document.querySelectorAll('.regalo').forEach(b=>b.onclick=()=>{
+  b.setAttribute('aria-expanded','true');
+  b.setAttribute('aria-label',b.querySelector('.nota').textContent);
+});
+// Cuenta regresiva
+function reloj(){
+  const h=new Date(),a=h.getFullYear();
+  const fiesta=(h.getMonth()===11&&h.getDate()>=25)||(h.getMonth()===0&&h.getDate()<=6);
+  if(fiesta){$('#titulo').textContent='¡Ya es Navidad!';$('#reloj').textContent='Y la celebro contigo';return}
+  const s=Math.max(0,Math.floor((new Date(a,11,25)-h)/1000)),d=Math.floor(s/86400);
+  $('#titulo').textContent=d<7?'Falta muy poco':'Para la próxima Navidad faltan';
+  $('#reloj').textContent=(d?d+(d===1?' día ':' días '):'')+Math.floor(s/3600)%24+' h '+Math.floor(s/60)%60+' min '+s%60+' s';
+}
+reloj();setInterval(reloj,1000);
+// Noche de paz (dominio público), sintetizada en el navegador
+const N={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,F4:349.23,E4:329.63,C4:261.63};
+const frase='G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,F5 1.5,D5 .5,B4 1,C5 3,E5 3,C5 1.5,G4 .5,E4 1,G4 1.5,F4 .5,D4 1,C4 5'.split(',').map(x=>x.split(' '));
+N.D4=293.66;
+let ctx,timer,i=0;
+function nota(){
+  const [n,t]=frase[i],dur=t*.62,ahora=ctx.currentTime+.03;
+  [[1,.16],[2,.06],[3,.02]].forEach(([m,v])=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.value=N[n]*m;g.gain.setValueAtTime(0,ahora);
+    g.gain.linearRampToValueAtTime(v,ahora+.015);g.gain.exponentialRampToValueAtTime(.0001,ahora+dur+.9);
+    o.connect(g).connect(ctx.destination);o.start(ahora);o.stop(ahora+dur+1);
+  });
+  i=(i+1)%frase.length;timer=setTimeout(nota,dur*1000);
+}
+$('#musica').onclick=e=>{
+  const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',on);b.textContent=on?'❚❚ Pausar':'♪ Música';
+  if(on){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();nota()}else clearTimeout(timer);
+};
+// Nieve
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const c=$('#nieve'),x=c.getContext('2d');let copos=[];
+  const medir=()=>{c.width=innerWidth;c.height=innerHeight;copos=Array.from({length:Math.min(110,innerWidth/8)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*2.2,f:Math.random()*6}))};
+  medir();let ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;medir()}});
+  (function cae(){
+    x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.7)';
+    for(const p of copos){p.y+=p.r*.35;p.f+=.01;p.x+=Math.sin(p.f)*.3;if(p.y>c.height+4){p.y=-4;p.x=Math.random()*c.width}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+    requestAnimationFrame(cae);
+  })();
+}
+</script>
+</body>
+</html>
